@@ -1,12 +1,13 @@
 # maimai-tool
 
-maimai 的工具。剛開始，用途和技術還沒定；定了就寫在這裡。
+maimai 譜面分析網站（GitHub Pages，TypeScript + Vite），計畫在 `plan.md`。
 
 ## 公開的 repo
 
 - 這個 repo 是公開的，檔案、commit 訊息、issue、PR 都會被看到。
 - 不要放敏感資料：金鑰、token、cookie、帳號、個人資料、本機的絕對路徑。要用的金鑰放 `.env`（不進 git），範例寫在 `.env.example`，只寫名字不寫值。
 - 不要寫到其他私人 repo 的任何資訊（名字、程式、文件、設計），除非使用者明確說可以。
+- 不放官方譜面（文字、圖、動畫）、音源、封面，因為沒有得到授權；官譜只能放 `plan.md` 列出的分析數字（使用者要的）。
 
 ## 工作方式
 
