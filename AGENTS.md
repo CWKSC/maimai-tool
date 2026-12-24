@@ -15,6 +15,7 @@ maimai 譜面分析網站（GitHub Pages，TypeScript + Vite），計畫在 `pla
 - 使用者沒提的細節不要自己加；得先選一種做法的，告訴使用者選了什麼。
 - 沒辦法自動驗證的要說出來，不要寫成做完了。
 - 每完成一個階段就 commit，不要全部做完才一起 commit。
+- 改了程式就跑 `npm run typecheck` 和 `npm test`。其他檢查見 `plan.md` 的「驗證」。
 
 ## 文件怎麼寫
 

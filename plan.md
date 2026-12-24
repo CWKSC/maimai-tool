@@ -75,6 +75,7 @@ TypeScript + Vite + Vitest，用 GitHub Actions 部署（`base: '/maimai-tool/'`
 
 ```
 src/core/          純邏輯：不碰畫面、不連網，同樣輸入一定得到同樣輸出
+  types.ts         輸出格式
   simai/           切欄位、解析成事件、診斷
   geometry.ts      座標、旋轉、鏡像
   hands/           左右手
@@ -97,64 +98,11 @@ scripts/           產生官譜數字、公開內容檢查、差異測試、產�
 
 ### 輸出格式
 
-```ts
-type Hand = 'L' | 'R';
-type Dimension = 'density' | 'movement' | 'jack' | 'crossing' | 'slide' | 'sweep';
+型別和每個欄位的說明在 `src/core/types.ts`，以那份為準：
 
-interface NoteEvent {
-  time: number; beat: number;            // 秒、拍
-  position: string;                      // '1'–'8'、'A1'–'E8'、'C'
-  kind: 'tap' | 'hold' | 'slide' | 'touch' | 'touchhold';
-  star?: boolean;                        // 星星頭（kind 是 tap）；軌道是另一個 slide 事件
-  slideStart?: number; end?: number;     // 星星開始滑的時間、長壓或星星結束的時間
-  path?: { shape: string; from: number; via?: number; to: number }[];
-  break: boolean; ex: boolean;
-  at: number;                            // 在整份文字裡的位置
-}
-
-interface Score { total: number; peak: number; parts: Record<Dimension, number> }
-
-interface Section {
-  start: number; end: number; score: number;
-  change: number;                                            // 比前一段高或低多少
-  patterns: string[]; hardest: number;                       // hardest：最難那一小節的開始時間
-  sameAs?: { section: number; rotate: number; mirror: boolean; share: number };  // share：相同的音占多少，0–1
-}
-
-// 使用者貼上或匯入的譜：完整結果，只留在瀏覽器
-interface AnalysisResult {
-  title: string; difficulty: string; level: string; designer: string;  // 檔案裡寫的，原樣顯示
-  tempo: { time: number; beat: number; bpm: number }[];      // BPM 在哪裡變，畫小節線用
-  events: NoteEvent[];
-  diagnostics: { at: number; text: string; reason: string }[];
-  hands: { event: number; hand: Hand; margin: number; crossing: boolean; impossible: boolean;
-           ride?: number }[];                                // 順便按到的觸碰才有：跟著哪顆星星（event）
-  patterns: { rule: string; start: number; end: number; events: number[] }[];
-  motifs: { size: number; places: { start: number; end: number; rotate: number; mirror: boolean }[] }[];
-  timeline: { hop: number; total: number[]; parts: Record<Dimension, number[]> };
-  sections: Section[];
-  score: Score;
-}
-
-// 幾張譜的共通配置，chart 是第幾張
-interface CommonMotif {
-  size: number;
-  places: { chart: number; start: number; end: number; rotate: number; mirror: boolean }[];
-}
-
-// 官譜：public/library/ 只能有這些欄位
-interface LibraryEntry {
-  id: string; title: string; type: 'dx' | 'std'; difficulty: string; level: string;
-  notes: number;
-  score: Score;
-  timeline: { hop: number; total: number[] };
-  sections: Section[];
-  patternCounts: Record<string, number>;
-  version: string;                                           // 演算法和參考值的版本
-}
-```
-
-`margin` 是「這個音換手會多花多少成本」，接近 0 代表兩手都可以。
+- `AnalysisResult`：使用者貼上或匯入的譜，完整結果，只留在瀏覽器。
+- `CommonMotif`：幾張譜的共通配置。
+- `LibraryEntry`：官譜，`public/library/` 只能有這些欄位。
 
 畫面會用到 `src/core/` 的三個函式：整份文字 → `AnalysisResult[]`（一份檔案可以有好幾個難度）；`events` 加上使用者指定的手 → 新的 `hands`；幾張 `AnalysisResult` → `CommonMotif[]`。
 

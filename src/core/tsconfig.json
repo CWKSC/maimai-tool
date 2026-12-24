@@ -1,0 +1,9 @@
+{
+  // src/core 是純邏輯：這裡沒有 DOM 和 Node 的型別，用到就編不過
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": []
+  },
+  "include": ["."]
+}

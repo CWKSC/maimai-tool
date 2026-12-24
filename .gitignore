@@ -6,3 +6,10 @@
 
 # 系統檔
 .DS_Store
+
+# 套件與建置結果
+node_modules/
+dist/
+
+# 自己貼的官譜文字，沒有授權，不能進 git
+charts-local/
