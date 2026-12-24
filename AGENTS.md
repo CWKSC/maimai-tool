@@ -1,6 +1,6 @@
 # maimai-tool
 
-maimai 譜面分析網站（GitHub Pages，TypeScript + Vite），計畫在 `plan.md`。
+maimai 譜面分析網站（GitHub Pages，TypeScript + Vite），計畫在 `plan.md`，畫面設計在 `design.md`。
 
 ## 公開的 repo
 
