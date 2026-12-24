@@ -1,0 +1,8 @@
+# 金鑰與本機設定（公開的 repo，不能進 git）
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# 系統檔
+.DS_Store
