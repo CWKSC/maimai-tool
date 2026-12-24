@@ -4,7 +4,7 @@ export type Hand = 'L' | 'R';
 
 export type Dimension = 'density' | 'movement' | 'jack' | 'crossing' | 'slide' | 'sweep';
 
-/** 兩段配置的關係：先左右鏡像，再順時針轉 rotate 格 */
+/** 怎麼轉動一段配置：先左右鏡像，再順時針轉 rotate 格（0–7） */
 export interface Turn {
   rotate: number;
   mirror: boolean;
@@ -37,7 +37,7 @@ export interface NoteEvent {
   path?: PathStep[];
   break: boolean;
   ex: boolean;
-  /** 在整份文字裡的位置 */
+  /** 在整份文字裡的位置：指到位置的字，星星軌道指到形狀的符號 */
   at: number;
 }
 
