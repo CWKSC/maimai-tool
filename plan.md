@@ -81,11 +81,14 @@ src/core/          純邏輯：不碰畫面、不連網，同樣輸入一定得�
   hands/           左右手
   patterns/        具名配置、重複配置、跨譜共通配置
   load/            負荷曲線、分段、分數、reference.json
-  analyze.ts       analyzeChart()：把上面串起來
+  analyze.ts       analyzeCharts()：把上面串起來
+src/files.ts       從匯入的檔案讀出譜面文字
 src/worker.ts      在 Web Worker 裡算，匯入很多張也不卡
-src/ui/            React 畫面，照 design.md
+src/analyzer.ts    ask()：畫面叫 Worker 做事
+src/samples.ts     下載範例譜
+src/ui/            React 畫面，照 design.md；現在是暫時的
 public/library/    官譜的分析數字
-public/samples/    幾張範例譜和授權聲明
+public/samples/    四個範例譜檔和授權聲明，和 tests/corpus/ 裡的相同
 charts-local/      你自己貼的官譜文字，不進 git
 tests/corpus/      上面那 90 個 MIT 譜檔和授權聲明
 tests/phrases/     短句和預期結果：左右手、每種配置該中和不該中的
@@ -104,7 +107,22 @@ scripts/           產生官譜數字、公開內容檢查、差異測試、產�
 - `CommonMotif`：幾張譜的共通配置。
 - `LibraryEntry`：官譜，`public/library/` 只能有這些欄位。
 
-畫面會用到 `src/core/` 的三個函式：整份文字 → `AnalysisResult[]`（一份檔案可以有好幾個難度）；`events` 加上使用者指定的手 → 新的 `hands`；幾張 `AnalysisResult` → `CommonMotif[]`。
+畫面用 `ask()` 叫 Worker 做四件事：
+
+| 做什麼 | 給什麼 | 拿到什麼 |
+|---|---|---|
+| `readSources` | 一個檔案 | 裡面的每份譜面文字 |
+| `analyzeCharts` | 整份文字 | `AnalysisResult[]`，一份文字可以有好幾個難度 |
+| `assignHands` | `events`、使用者指定的手 | 新的 `hands` |
+| `findCommonMotifs` | 幾張 `AnalysisResult` | `CommonMotif[]` |
+
+### 匯入
+
+- 支援貼上文字、`maidata.txt`、`.zip` 和 `.adx`（改了副檔名的 zip）。看內容分辨，不看副檔名。
+- 壓縮檔裡的每個 `maidata.txt` 都讀，在哪一層資料夾都可以。其他檔案不解壓縮，所以有大影片也不慢（300 MB 約 0.2 秒）。
+- 文字照 UTF-8 讀。官方文件沒有規定編碼，測試譜全是 UTF-8；不是的話曲名會變亂碼，譜面照算。
+- 換行一律改成 `\n`，和輸入框裡的一樣，診斷的位置才對得上。
+- 一份一份算，算完就先給畫面。實測 90 個譜檔、101 張共 1.9 秒，第一張 0.04 秒就出來，過程中畫面最多停 8 毫秒。
 
 ## 演算法
 
@@ -244,11 +262,11 @@ scripts/           產生官譜數字、公開內容檢查、差異測試、產�
 | 2 左右手（做完） | `hands/`、`slide-path.ts` | 短句和鏡像測試全過；做不到的動作在 0.2% 以內 |
 | 3 配置（做完） | `patterns/` | 每條規則都有該中和不該中的短句；找得出轉向和鏡像的段落 |
 | 4 難度與分段（做完） | `load/` | 時間軸平均等於總分；`reference.json` 重跑結果相同 |
-| 5 串接 | `analyze.ts`、Worker、貼上和匯入 | 範例譜和貼上的文字都能在瀏覽器走完全程 |
+| 5 串接（做完） | `analyze.ts`、Worker、貼上和匯入 | 範例譜和貼上的文字都能在瀏覽器走完全程 |
 | 6 官譜數字 | 產生腳本、公開內容檢查、先補 5 首 | 檢查擋得下故意混進去的譜面文字 |
 | 7 畫面 | `src/ui/`，照 `design.md` | 四個畫面都能用；桌面和手機寬度都能從貼譜走到改手 |
 
-2 和 3 只依賴 1，可以同時做；4 要等 2 和 3；7 要等 5，其中官譜頁要等 6。匯入支援貼上文字、`maidata.txt`、`.zip` 和 `.adx`（改了副檔名的 zip）。
+2 和 3 只依賴 1，可以同時做；4 要等 2 和 3；7 要等 5，其中官譜頁要等 6。
 
 ## 驗證
 
@@ -259,7 +277,7 @@ scripts/           產生官譜數字、公開內容檢查、差異測試、產�
 - `npm run diff:simai`：101 張譜和 simai.js 逐個音比。它的已知錯誤先照它的做法換算（清單在 `scripts/diff-simai.ts`），剩下的差異一定要是 0。
 - `npm run bench`：每張 100 毫秒以內（到階段 4 為止約 16 毫秒，最慢的不到 40 毫秒）。
 - `npm run reference`：重算參考值。改了左右手或負荷的規則就要跑，不然 `npm test` 會說存的和重算的不同。
-- `npm run build && npm run preview`：在瀏覽器貼上和匯入範例譜，確認結果正確，而且過程中沒有把譜面送出去。部署後在正式網址再做一次。
+- `npm run build && npm run preview`：在瀏覽器貼上和匯入範例譜，確認結果正確，而且過程中沒有把譜面送出去。部署後在正式網址再做一次。瀏覽器和 Node 算出的要相同；V8 版本不同，次方的最後一位會差一點，所以先四捨五入再比。
 
 要人做的，程式驗證不了：
 

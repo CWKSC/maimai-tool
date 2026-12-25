@@ -4,7 +4,7 @@ import { turnEvent } from '../src/core/geometry.ts';
 import { assignHands } from '../src/core/hands/assign.ts';
 import { findPatterns } from '../src/core/patterns/find.ts';
 import { parseCharts } from '../src/core/simai/parse.ts';
-import type { Chart, PatternRule, Turn } from '../src/core/types.ts';
+import type { Chart, PatternHit, PatternRule, Turn } from '../src/core/types.ts';
 import { PATTERN_PHRASES } from './phrases/patterns.ts';
 
 const patternsOf = (chart: Chart) => findPatterns(chart, assignHands(chart.events));
@@ -70,12 +70,13 @@ test('測試譜：照時間排、範圍包住它的音、左右鏡像後一樣',
         last = start;
       }
       // 兩手一樣好的地方，鏡像後可能選另一手，大位移會不同
-      const brief = (chart: Chart) =>
-        patternsOf(chart)
+      const brief = (patterns: PatternHit[]) =>
+        patterns
           .filter(({ rule }) => rule !== '大位移')
           .map(({ rule, start, events }) => `${rule} ${start} ${events.length}`)
           .sort();
-      expect(brief(turned(chart, { rotate: 0, mirror: true })), name).toEqual(brief(chart));
+      const mirrored = patternsOf(turned(chart, { rotate: 0, mirror: true }));
+      expect(brief(mirrored), name).toEqual(brief(found));
     }
   }
 });
