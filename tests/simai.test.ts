@@ -179,6 +179,9 @@ describe('看不懂的寫法', () => {
     ['1-4q7[2:1]-2', ['1 tap star'], '-4q7[2:1]-2', '有幾段星星沒有寫時長'],
     ['1-4[8:1]*', ['1 tap star', '1 slide 0.5~0.75 1-4'], '*', '* 後面沒有星星'],
     ['1-4[8:1]*6[8:1]', ['1 tap star', '1 slide 0.5~0.75 1-4'], '6[8:1]', '看不出星星的形狀'],
+    // 長到不可能，照算會吃光記憶體
+    ['1h[#9999]', [], '1h[#9999]', '超過一小時，數字打錯了嗎？先略過'],
+    ['1-4[9999##1]', ['1 tap star'], '-4[9999##1]', '超過一小時，數字打錯了嗎？先略過'],
     // 其他的音不受影響
     ['1/x/3', ['1 tap', '3 tap'], 'x', '看不出是哪個位置'],
     ['{0}1', ['1 tap'], '{0}', '看不懂這個分拍'],
@@ -196,6 +199,15 @@ describe('看不懂的寫法', () => {
     const { events, diagnostics } = read('1,2,E');
     expect(events[1].time).toBe(0.5);
     expect(diagnostics).toEqual([{ at: 0, text: '1', reason: '前面沒有寫 BPM，先當成 120' }]);
+  });
+
+  test('一格長到超過一小時，後面就不讀', () => {
+    const { events, diagnostics, end } = read('(120){4}1,(0.001)2,3,E');
+    expect(events.map(({ position }) => position)).toEqual(['1', '2']);
+    expect(diagnostics).toEqual([
+      { at: 18, text: ',', reason: '超過一小時，數字打錯了嗎？從這裡開始沒有讀' },
+    ]);
+    expect(end).toBe(0.5);
   });
 });
 

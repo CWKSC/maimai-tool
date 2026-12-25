@@ -15,7 +15,8 @@
     "typecheck": "tsc && tsc -p src/core",
     "test": "vitest run",
     "diff:simai": "node scripts/diff-simai.ts",
-    "bench": "node scripts/bench.ts"
+    "bench": "node scripts/bench.ts",
+    "reference": "node scripts/reference.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

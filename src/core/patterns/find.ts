@@ -1,4 +1,4 @@
-import { type Action, toActions } from '../hands/actions.ts';
+import { type Action, actionsOf } from '../hands/actions.ts';
 import { beatAt } from '../tempo.ts';
 import type { Chart, HandHint, PatternHit, PatternRule } from '../types.ts';
 import { findCrossings, findFarMoves } from './hands.ts';
@@ -13,9 +13,7 @@ const SAME_HIT = 1.01;
  * 反手和大位移看的是建議的左右手，不是鍵位。
  */
 export function findPatterns({ events, tempo }: Chart, hands: HandHint[]): PatternHit[] {
-  const riding = new Map<number, number>();
-  for (const { event, ride } of hands) if (ride !== undefined) riding.set(event, ride);
-  const actions = toActions(events, riding);
+  const actions = actionsOf(events, hands);
   const beat = (time: number) => beatAt(tempo, time);
 
   const hit = (rule: PatternRule, run: number[], end = events[run.at(-1)!].time): PatternHit => ({

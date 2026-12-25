@@ -1,29 +1,11 @@
-import { turnEvent } from '../geometry.ts';
-import { toSteps } from '../steps.ts';
-import type { Chart, CommonMotif, Motif, NoteEvent, Turn } from '../types.ts';
+import type { Chart, CommonMotif, Motif } from '../types.ts';
+import { spell, type Spelled, TURNS } from './spell.ts';
 
 /** 一個配置最多幾步 */
 const LONGEST = 64;
 /** 最少幾步。再短就多半是巧合，跨譜時更容易撞到（plan.md 有對照的數字） */
 const SHORTEST = 6;
 const SHORTEST_COMMON = 8;
-/** 間隔算到 1/48 拍 */
-const GRID = 48;
-
-/** 16 種轉法，越前面越單純。第一個是不轉 */
-const TURNS: Turn[] = [false, true].flatMap((mirror) =>
-  [0, 1, 2, 3, 4, 5, 6, 7].map((rotate) => ({ rotate, mirror })),
-);
-
-/** 一張譜的每一步。同樣的音是同一個代號，不管 break、EX 和長度 */
-interface Spelled {
-  chart: number;
-  times: number[];
-  /** 和前一步的間隔 */
-  gaps: number[];
-  /** 每種轉法一列，每步一個代號 */
-  codes: number[][];
-}
 
 /** 從第 from 步開始的一段。codes 是代表那一種轉法的代號 */
 interface Start {
@@ -87,45 +69,6 @@ function findRepeats(charts: Chart[], shortest: number, leastCharts: number): Co
     }
   }
   return motifs;
-}
-
-function spell(charts: Chart[]): Spelled[] {
-  /** 一步的音 → 每種轉法的代號 */
-  const known = new Map<string, number[]>();
-  const codes = new Map<string, number>();
-  const codeOf = (text: string) => {
-    if (!codes.has(text)) codes.set(text, codes.size);
-    return codes.get(text)!;
-  };
-  return charts.map(({ events }, chart) => {
-    const steps = toSteps(events);
-    const turned = steps.map((step) => {
-      const notes = step.events.map((i) => events[i]);
-      const text = write(notes);
-      if (!known.has(text)) {
-        known.set(
-          text,
-          TURNS.map((turn) => codeOf(write(notes.map((note) => turnEvent(note, turn))))),
-        );
-      }
-      return known.get(text)!;
-    });
-    return {
-      chart,
-      times: steps.map(({ time }) => time),
-      gaps: steps.map(({ beat }, i) => Math.round((beat - (steps[i - 1]?.beat ?? 0)) * GRID)),
-      codes: TURNS.map((_, turn) => turned.map((step) => step[turn])),
-    };
-  });
-}
-
-function write(notes: NoteEvent[]): string {
-  return notes
-    .map(({ position, kind, path = [] }) => {
-      return position + kind + path.map(({ shape, via = '', to }) => shape + via + to).join('');
-    })
-    .sort()
-    .join('/');
 }
 
 /** 從第 from 步往後，哪一種轉法的代號最小。比到只剩一種為止 */

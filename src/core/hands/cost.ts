@@ -38,25 +38,36 @@ export function stepCost(
   own: Action | undefined,
   other: Action | undefined,
 ): number {
-  const wrongSide = Math.max(0, hand === 'L' ? action.from[0] : -action.from[0]);
-  let cost = WRONG_SIDE * wrongSide + CROSS * crossedBy(action, hand, other);
+  const cost = crossingCost(action, hand, other);
   if (!own) return cost;
 
+  const isFar = distance(own.to, action.from) > REACH;
+  const gap = action.start - own.start;
+  if (gap < SAME_TIME) return cost + (isFar ? IMPOSSIBLE : COVER);
+
+  // 手還沒空下來。只有星星可以提早一點離開，去按旁邊的
+  const isHeld = action.start - own.release < -0.02;
+  const held = isHeld ? (isFar || own.kind !== 'slide' ? IMPOSSIBLE : 1) : 0;
+  const jack = isBeside(own, action) ? 0 : jackCost(gap);
+  return cost + held + moveCost(action, own) + jack;
+}
+
+/** 站錯邊和兩手交叉 */
+export function crossingCost(action: Action, hand: Hand, other: Action | undefined): number {
+  const wrongSide = Math.max(0, hand === 'L' ? action.from[0] : -action.from[0]);
+  return WRONG_SIDE * wrongSide + CROSS * crossedBy(action, hand, other);
+}
+
+/** 從這隻手的前一個動作移過來 */
+export function moveCost(action: Action, own: Action): number {
   const apart = distance(own.to, action.from);
   const gap = action.start - own.start;
-  if (gap < SAME_TIME) return cost + (apart > REACH ? IMPOSSIBLE : COVER);
-
-  const free = action.start - own.release;
-  if (free < -0.02) {
-    // 手還沒空下來。只有星星可以提早一點離開，去按旁邊的
-    cost += apart > REACH || own.kind !== 'slide' ? IMPOSSIBLE : 1;
-  }
-  if (action.sweptFrom.has(own)) return cost + moveCost(apart / gap / EASY_SWEEP);
+  if (action.sweptFrom.has(own)) return effortCost(apart / gap / EASY_SWEEP);
   if (isBeside(own, action)) {
     const least = own.kind === 'tap' && action.kind === 'tap' ? LEAST_GAP : LEAST_TOUCH_GAP;
-    return cost + moveCost(apart / Math.max(gap, least) / EASY_SPEED);
+    return effortCost(apart / Math.max(gap, least) / EASY_SPEED);
   }
-  return cost + moveCost(apart / Math.max(free, LEAST_GAP) / EASY_SPEED) + jackCost(gap);
+  return effortCost(apart / Math.max(action.start - own.release, LEAST_GAP) / EASY_SPEED);
 }
 
 /** 這隻手越過另一手多遠，沒有交叉是 0 */
@@ -67,7 +78,7 @@ export function crossedBy(action: Action, hand: Hand, other: Action | undefined)
 }
 
 /** effort 是速度除以輕鬆的速度，超過 1 就很吃力 */
-function moveCost(effort: number): number {
+function effortCost(effort: number): number {
   return MOVE * Math.min(effort, 1) ** 2 + RUSH * Math.max(0, effort - 1);
 }
 

@@ -69,6 +69,14 @@ function denseParts(run: number[], events: NoteEvent[], perSecond: number): numb
   return parts;
 }
 
+/** 相鄰鍵同方向 3 音以上、每步 0.25 秒以內的音，比有名字的掃鍵寬。給難度分數用 */
+export function findSwept(events: NoteEvent[]): Set<number> {
+  const steps = toKeySteps(events);
+  const isNear = (before: Step, step: Step) => step.time - before.time <= 0.25;
+  const runs = [1, -1].flatMap((turn) => findChains(steps, turn, isNear));
+  return new Set(runs.filter((run) => run.length >= 3).flat());
+}
+
 /** 按鍵的步。觸碰也算一步，中間夾了觸碰就不是連續按鍵 */
 function toKeySteps(events: NoteEvent[]): KeyStep[] {
   return toSteps(events, ({ kind }) => kind !== 'slide').map((step) => {
@@ -83,14 +91,14 @@ function toKeySteps(events: NoteEvent[]): KeyStep[] {
 }
 
 /** 每一步都有一個鍵，在前一步某個鍵順時針 turn 格的位置。同時有別的音也可以 */
-function findChains(steps: KeyStep[], turn: number): number[][] {
+function findChains(steps: KeyStep[], turn: number, isNear = isWithinHalfBeat): number[][] {
   const chains: number[][] = [];
   /** 前一步的鍵 → 到那裡為止的一串 */
   let open = new Map<number, number[]>();
-  steps.forEach(({ beat, keys }, i) => {
-    if (i > 0 && beat - steps[i - 1].beat > HALF_BEAT) open = new Map();
+  steps.forEach((step, i) => {
+    if (i > 0 && !isNear(steps[i - 1], step)) open = new Map();
     const next = new Map<number, number[]>();
-    for (const [key, event] of keys) {
+    for (const [key, event] of step.keys) {
       const chain = open.get(((key - turn + 7) % 8) + 1) ?? [];
       if (chain.length === 0) chains.push(chain);
       chain.push(event);
@@ -99,6 +107,10 @@ function findChains(steps: KeyStep[], turn: number): number[][] {
     open = next;
   });
   return chains;
+}
+
+function isWithinHalfBeat(before: Step, step: Step): boolean {
+  return step.beat - before.beat <= HALF_BEAT;
 }
 
 /** 每一步都只按一個鍵、而且符合 follows 的一串，越長越好 */

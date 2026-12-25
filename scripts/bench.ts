@@ -1,5 +1,6 @@
 // 量 tests/corpus 每張譜要算多久：npm run bench
 import { assignHands } from '../src/core/hands/assign.ts';
+import { measureLoad } from '../src/core/load/measure.ts';
 import { findPatterns } from '../src/core/patterns/find.ts';
 import { findMotifs } from '../src/core/patterns/motifs.ts';
 import { parseCharts } from '../src/core/simai/parse.ts';
@@ -10,18 +11,20 @@ const LIMIT = 100;
 /** 每張跑幾次，取中位數 */
 const ROUNDS = 5;
 
-const STEPS = ['解析', '左右手', '有名字的配置', '重複的配置'];
+const STEPS = ['解析', '左右手', '有名字的配置', '重複的配置', '難度與分段'];
 
 const results = corpusFiles().flatMap(({ name, source }) => {
   const charts = parseCharts(source);
   const parse = measure(() => parseCharts(source)) / charts.length;
   return charts.map((chart) => {
     const hands = assignHands(chart.events);
+    const patterns = findPatterns(chart, hands);
     const steps = [
       parse,
       measure(() => assignHands(chart.events)),
       measure(() => findPatterns(chart, hands)),
       measure(() => findMotifs(chart)),
+      measure(() => measureLoad(chart, hands, patterns)),
     ];
     return { name: `${name} ${chart.difficulty}`, steps, total: sum(steps) };
   });

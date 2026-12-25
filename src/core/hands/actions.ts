@@ -1,5 +1,5 @@
 import { type Point, positionXY } from '../geometry.ts';
-import type { NoteEvent } from '../types.ts';
+import type { HandHint, NoteEvent } from '../types.ts';
 import { findSweeps } from './sweeps.ts';
 
 /** 一隻手要做的一件事 */
@@ -24,6 +24,13 @@ const LATE = 0.1;
 const LATE_SHARE = 0.4;
 /** 星星滑到幾成，手就空了 */
 const SLIDE_HELD = 0.85;
+
+/** 排好左右手之後，每隻手做了哪些動作 */
+export function actionsOf(events: NoteEvent[], hands: HandHint[]): Action[] {
+  const riding = new Map<number, number>();
+  for (const { event, ride } of hands) if (ride !== undefined) riding.set(event, ride);
+  return toActions(events, riding);
+}
 
 /** 要用手做的動作，照開始的時間排。riding 裡的觸碰不用另外按 */
 export function toActions(events: NoteEvent[], riding: ReadonlyMap<number, number>): Action[] {

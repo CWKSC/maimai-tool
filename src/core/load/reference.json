@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "charts": 97,
+  "parts": {
+    "density": 6.906,
+    "movement": 1.381,
+    "jack": 0.9479,
+    "crossing": 0.4051,
+    "slide": 2.107,
+    "sweep": 1.441
+  },
+  "total": 1.015
+}

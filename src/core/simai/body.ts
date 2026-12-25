@@ -7,6 +7,8 @@ type Body = Pick<Chart, 'tempo' | 'events' | 'diagnostics' | 'end'>;
 const PSEUDO_EACH = 0.001;
 /** 整張譜都沒寫 BPM 時先用這個 */
 const DEFAULT_BPM = 120;
+/** 一張譜最多幾秒。超過一定是數字打錯，照算的話時間軸會吃光記憶體 */
+const LONGEST = 3600;
 
 /**
  * 讀譜面本文：source 的 start 到 stop。
@@ -85,9 +87,13 @@ export function parseBody(source: string, start: number, stop: number, wholeBpm 
         // 1//2 或 1/ 多寫的 / 不影響，不用回報
         if (text) {
           const { notes, problems } = readNote(text, bpm);
-          for (const note of notes) body.events.push(place(note, at, beat, cellAt[from + note.at]));
-          for (const p of problems) {
-            report(cellAt[from + p.from], cellAt[from + p.to - 1] + 1, p.reason);
+          const reportPart = (a: number, b: number, reason: string) =>
+            report(cellAt[from + a], cellAt[from + b - 1] + 1, reason);
+          for (const p of problems) reportPart(p.from, p.to, p.reason);
+          for (const note of notes) {
+            const event = place(note, at, beat, cellAt[from + note.at]);
+            if ((event.end ?? 0) <= LONGEST) body.events.push(event);
+            else reportPart(note.at, text.length, '超過一小時，數字打錯了嗎？先略過');
           }
         }
         from += text.length + 1;
@@ -107,7 +113,12 @@ export function parseBody(source: string, start: number, stop: number, wholeBpm 
     else if (c === ',') {
       readCell();
       needBpm(i);
-      time += cellSeconds || 240 / bpm / divider;
+      const next = time + (cellSeconds || 240 / bpm / divider);
+      if (next > LONGEST) {
+        report(i, i + 1, '超過一小時，數字打錯了嗎？從這裡開始沒有讀');
+        break;
+      }
+      time = next;
       beat += cellSeconds ? (cellSeconds * bpm) / 60 : 4 / divider;
       i++;
     } else if (c === 'E' && !/[0-9A-Za-z]/.test(source[i + 1] ?? '')) break;
