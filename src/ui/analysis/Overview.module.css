@@ -1,0 +1,125 @@
+/* 左邊的字和右邊的圖各自一欄，每一列一樣高才對得齊 */
+.overview {
+  --plot: 104px;
+  --row: 19px;
+  flex: none;
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  padding: 0 var(--side);
+}
+
+.labels {
+  text-align: right;
+}
+.labels > div {
+  padding-right: 10px;
+}
+.levels {
+  position: relative;
+  height: var(--plot);
+  color: var(--muted);
+  font-size: 12px;
+}
+.levels span {
+  position: absolute;
+  top: 0;
+  right: 10px;
+}
+.levels span:last-child {
+  top: calc(50% - 9px);
+}
+.numbers {
+  height: 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 22px;
+}
+.dimension {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  height: var(--row);
+  font-size: 13px;
+  line-height: var(--row);
+}
+.dimension b {
+  width: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.time {
+  position: relative;
+  cursor: crosshair;
+}
+.plot {
+  height: var(--plot);
+  background:
+    linear-gradient(var(--rail), var(--rail)) 0 0 / 100% 1px no-repeat,
+    linear-gradient(var(--rail), var(--rail)) 0 50% / 100% 1px no-repeat;
+}
+.dimensions svg {
+  height: calc(var(--row) - 1px);
+  margin-bottom: 1px;
+  border-bottom: 1px solid var(--line);
+}
+.window {
+  position: absolute;
+  top: -4px;
+  bottom: 20px;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+}
+
+.pointer {
+  position: absolute;
+  top: 0;
+  bottom: 20px;
+  z-index: 1;
+  width: 1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+.tip {
+  position: absolute;
+  top: 4px;
+  left: 10px;
+  min-width: 128px;
+  padding: 10px 12px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.tip[data-side='left'] {
+  right: 10px;
+  left: auto;
+}
+.tip div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tip div:first-child {
+  color: var(--muted-on-ink);
+}
+.tip dd {
+  font-variant-numeric: tabular-nums;
+}
+.tip b {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+/* 手機放不下六個面向，移到段落清單上面 */
+@media (width < 860px) {
+  .overview {
+    --plot: 72px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .labels,
+  .dimensions {
+    display: none;
+  }
+}

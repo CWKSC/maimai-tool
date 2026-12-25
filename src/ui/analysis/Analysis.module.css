@@ -1,0 +1,133 @@
+/* 整頁剛好一個螢幕高，展開圖和清單各自捲動 */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: calc(max(900px, 100vh) - var(--nav));
+}
+.body {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns:
+    clamp(180px, 22.5vw, 324px)
+    minmax(0, 1fr)
+    clamp(200px, 23.05vw, 332px);
+  gap: 0 28px;
+  padding: 12px var(--side) 20px;
+}
+
+.side {
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow-y: auto;
+}
+.now {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  height: 34px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.now b {
+  color: var(--ink);
+  font-size: 24px;
+}
+/* 螢幕矮的時候圓盤縮小，下面的左手右手按鈕才看得到 */
+.disc {
+  flex: none;
+  width: min(100%, clamp(190px, 100cqh - 306px, 324px));
+  margin: 0 auto;
+}
+.note {
+  flex: none;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--ink);
+}
+.note > p {
+  color: var(--muted);
+}
+.restore {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.chart,
+.lists {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.list {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.tabs {
+  flex: none;
+  display: flex;
+  gap: 20px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.tabs button {
+  height: 34px;
+  border-bottom: 4px solid transparent;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tabs [aria-pressed='true'] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (width < 860px) {
+  /* 展開圖有最矮的高度（Unrolled.module.css），放不下時整頁跟著變高 */
+  .page {
+    height: auto;
+    min-height: calc(max(720px, 100svh) - var(--nav));
+  }
+  .body {
+    min-height: auto;
+    grid-template: auto 1fr / minmax(0, 1fr);
+  }
+  .tabs {
+    gap: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tabs button {
+    flex: 1 1 auto;
+    height: 44px;
+    border-bottom-width: 3px;
+    font-size: 15px;
+    text-align: center;
+  }
+  .list {
+    flex: none;
+    overflow: visible;
+  }
+  .drawer {
+    flex: none;
+    display: grid;
+    grid-template-columns: 148px minmax(0, 1fr);
+    align-items: center;
+    gap: 8px 14px;
+    padding-top: 12px;
+    border-top: 2px solid var(--ink);
+  }
+  .drawer .restore {
+    grid-column: 1 / -1;
+  }
+}

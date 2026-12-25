@@ -1,0 +1,66 @@
+.disc {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.ground {
+  fill: var(--hand-ground);
+}
+.rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.sensor {
+  fill: #a9aeb8;
+}
+.key {
+  fill: var(--muted);
+  font-size: 14px;
+  text-anchor: middle;
+}
+
+.track,
+.arrow {
+  fill: none;
+  stroke: var(--hand);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.track {
+  stroke-width: 7;
+  opacity: 0.26;
+}
+.track[data-selected='true'] {
+  opacity: 0.6;
+}
+.arrow {
+  stroke-width: 1.75;
+  opacity: 0.85;
+}
+
+.dot {
+  fill: var(--hand);
+  stroke: var(--hand);
+  stroke-width: 2;
+}
+[data-certainty='1'] > .dot {
+  fill: var(--hand-soft);
+}
+[data-certainty='0'] > .dot {
+  fill: #fff;
+}
+.selected {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.number {
+  fill: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+[data-certainty='2'] > .number {
+  fill: #fff;
+}

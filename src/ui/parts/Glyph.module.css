@@ -1,0 +1,13 @@
+.glyph {
+  width: 72px;
+  height: 56px;
+  overflow: visible;
+}
+.glyph path {
+  stroke: currentColor;
+  stroke-width: 0.75;
+  opacity: 0.6;
+}
+.glyph ellipse {
+  fill: currentColor;
+}

@@ -1,0 +1,142 @@
+@import '@fontsource/barlow/latin-400.css';
+@import '@fontsource/barlow/latin-500.css';
+@import '@fontsource/barlow/latin-600.css';
+@import '@fontsource/barlow/latin-700.css';
+
+/* 顏色只給左右手，其他都是黑灰（design.md 的「外觀」） */
+:root {
+  --ink: #14161a;
+  --muted: #5b6068;
+  --line: #dadce1;
+  --rail: #eef0f3;
+  --section: #e3e5e9;
+  --section-now: #aeb4be;
+  --dimension: #4a4f59;
+  /* 黑底上次要的字 */
+  --muted-on-ink: #d5d8de;
+
+  --side: 32px;
+  --nav: 53px;
+
+  color-scheme: only light;
+  color: var(--ink);
+  background: #fff;
+  font: 15px/1.5 Barlow, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+}
+
+@media (width < 860px) {
+  :root {
+    --side: 16px;
+  }
+}
+
+[data-hand='L'] {
+  --hand: #1f63e0;
+  --hand-soft: #a9c1f4;
+  --hand-ground: #eef3fd;
+}
+[data-hand='R'] {
+  --hand: #d2440a;
+  --hand-soft: #f0b39c;
+  --hand-ground: #fdf1ec;
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+  font-weight: 700;
+}
+h1 {
+  font-size: 30px;
+  line-height: 1.2;
+}
+svg {
+  display: block;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--muted);
+}
+
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button:enabled:hover {
+  filter: brightness(0.94);
+}
+button:enabled:active {
+  transform: translateY(1px);
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* 每一頁都有的按鈕：外框、實心、底線 */
+.outlined {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.filled {
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+.linked {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (width < 860px) {
+  h1 {
+    font-size: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:enabled:active {
+    transform: none;
+  }
+}

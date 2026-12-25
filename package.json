@@ -21,6 +21,7 @@
     "check:public": "node scripts/check-public.ts"
   },
   "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
     "fflate": "^0.8.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

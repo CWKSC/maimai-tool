@@ -1,0 +1,30 @@
+.welcome {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.welcome svg {
+  width: 100%;
+  height: auto;
+}
+.ground {
+  fill: var(--hand-ground);
+}
+.middle {
+  stroke: var(--ink);
+}
+.welcome dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 16px;
+  font-size: 16px;
+}
+.welcome dt {
+  font-weight: 700;
+}
+.welcome p {
+  margin-top: -8px;
+  color: var(--muted);
+  font-size: 14px;
+}

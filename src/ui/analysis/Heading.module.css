@@ -1,0 +1,102 @@
+.heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 16px var(--side) 12px;
+}
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 16px;
+}
+.title h1 {
+  overflow-wrap: anywhere;
+}
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.levels button {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+.levels [aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.levels button:focus-visible {
+  outline-color: var(--ink);
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 16px;
+  /* 有沒有「看不懂」的按鈕都一樣高，換難度時下面才不會跳 */
+  min-height: 29px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.facts button {
+  padding: 4px 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scores {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+.scores span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.scores b {
+  color: var(--ink);
+  font-size: 30px;
+  line-height: 0.9;
+  font-weight: 600;
+}
+.scores span:first-child b {
+  font-size: 60px;
+  font-weight: 700;
+}
+
+@media (width < 860px) {
+  .heading {
+    padding-top: 12px;
+  }
+  .title h1 {
+    font-size: 22px;
+  }
+  .scores {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+  }
+  .scores b {
+    font-size: 20px;
+  }
+  .scores span:first-child b {
+    font-size: 42px;
+  }
+}

@@ -13,7 +13,7 @@ export function beatAt(tempo: TempoChange[], time: number): number {
 }
 
 /** 一小節當成 4 拍 */
-const BAR = 4;
+export const BAR = 4;
 
 /**
  * 小節線的時間，從 from 所在的那一小節開始，到不早於 to 的那一條為止。

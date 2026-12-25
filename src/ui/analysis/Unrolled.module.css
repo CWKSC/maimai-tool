@@ -1,0 +1,117 @@
+.tools {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-height: 34px;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 14px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.zoom {
+  flex: none;
+  display: flex;
+  gap: 6px;
+}
+.zoom button {
+  width: 36px;
+  height: 32px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+.keys {
+  flex: none;
+  position: relative;
+  height: 35px;
+  border-bottom: 1.5px solid var(--ink);
+  font-size: 16px;
+  line-height: 34px;
+  font-weight: 700;
+  text-align: center;
+}
+.keys span {
+  position: absolute;
+}
+
+.pane {
+  container-type: size;
+  flex: 1 1 0;
+  overflow: hidden scroll;
+  border-bottom: 1.5px solid var(--ink);
+}
+.sheet {
+  /* 最後也捲得到「現在」（usePane.ts 的 LINE），才選得到最後一段 */
+  padding-bottom: 70cqh;
+  overflow: hidden;
+  cursor: pointer;
+}
+.sheet > div {
+  position: relative;
+}
+.lanes,
+.over {
+  position: absolute;
+}
+.over {
+  left: 0;
+  /* 點在空白處要點得到下面的軌道 */
+  pointer-events: none;
+}
+
+.ground {
+  fill: var(--hand-ground);
+}
+.beat {
+  fill: #fff;
+}
+.line {
+  stroke: #dde0e5;
+}
+.bar {
+  stroke: #a9aeb8;
+}
+.middle {
+  stroke: var(--ink);
+}
+.number {
+  fill: var(--muted);
+  font-size: 13px;
+  text-anchor: end;
+}
+.cut path,
+.tag path {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.cut text,
+.tag text {
+  fill: var(--ink);
+  font-size: 13px;
+}
+.cut text {
+  font-weight: 700;
+}
+
+@media (width < 860px) {
+  .tools {
+    min-height: 40px;
+  }
+  .pane {
+    min-height: 160px;
+  }
+}

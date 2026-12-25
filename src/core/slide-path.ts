@@ -32,6 +32,12 @@ export function slideStrokes(path: PathStep[]): Point[][] {
   return [main, ...sides];
 }
 
+/** 沿外圈滑的是順時針（1）還是逆時針（-1）。^ 走短的那一邊 */
+export function rimDirection(shape: '^' | '<' | '>', from: number, to: number): 1 | -1 {
+  if (shape === '^') return (to - from + 8) % 8 < 4 ? 1 : -1;
+  return isClockwise(shape, from) ? 1 : -1;
+}
+
 /** 一段軌道除了頭尾以外的點 */
 function corners({ shape, from, via, to }: PathStep): Point[] {
   const start = keyAngle(from);
@@ -51,10 +57,9 @@ function corners({ shape, from, via, to }: PathStep): Point[] {
       return [side, [-side[0], -side[1]]];
     }
     case '^':
-      return arc([0, 0], 1, start, end, (to - from + 8) % 8 < 4 ? 1 : -1).slice(1, -1);
     case '<':
     case '>':
-      return arc([0, 0], 1, start, end, isClockwise(shape, from) ? 1 : -1).slice(1, -1);
+      return arc([0, 0], 1, start, end, rimDirection(shape, from, to)).slice(1, -1);
     case 'q':
     case 'p':
       return loop([0, 0], SMALL_LOOP, from, to, shape === 'q' ? 1 : -1, KEY / 2);

@@ -1,0 +1,59 @@
+.common {
+  min-width: 0;
+}
+.common header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.common header h2 {
+  color: var(--ink);
+}
+.common > button {
+  margin-top: 12px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  column-gap: 28px;
+  border-top: 1.5px solid var(--ink);
+}
+.common > p {
+  padding-bottom: 10px;
+}
+.motif {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 14px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.motif[data-picked='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.motif h3 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.motif p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.motif p span {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+}
+.motif p button {
+  min-height: 32px;
+}

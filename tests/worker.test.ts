@@ -2,7 +2,6 @@ import { beforeAll, describe, expect, test, vi } from 'vitest';
 import type { ask as Ask } from '../src/analyzer.ts';
 import { corpusFiles } from '../scripts/corpus.ts';
 import { analyzeCharts } from '../src/core/analyze.ts';
-import { assignHands } from '../src/core/hands/assign.ts';
 import { findCommonMotifs } from '../src/core/patterns/motifs.ts';
 
 /** 假的 Worker：同一個執行緒，但訊息照樣要能複製 */
@@ -48,14 +47,6 @@ describe('畫面和 Worker 的來回', () => {
     expect(order).toEqual([0, 1, 2, 3]);
     expect(results).toEqual(files.map(({ source }) => analyzeCharts(source)));
     expect(await ask('findCommonMotifs', results.flat())).toEqual(findCommonMotifs(results.flat()));
-  });
-
-  test('改手：指定的手有傳過去', async () => {
-    const [{ events, hands }] = analyzeCharts(files[0].source);
-    const fixed = new Map([[10, hands[10].hand === 'L' ? 'R' : 'L'] as const]);
-    const changed = await ask('assignHands', events, fixed);
-    expect(changed).toEqual(assignHands(events, fixed));
-    expect(changed[10].margin).toBe(Infinity);
   });
 
   test('做不到時拿到原因，後面的事照做', async () => {

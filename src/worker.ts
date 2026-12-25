@@ -1,10 +1,9 @@
 import { analyzeCharts } from './core/analyze.ts';
-import { assignHands } from './core/hands/assign.ts';
 import { findCommonMotifs } from './core/patterns/motifs.ts';
 import { readSources } from './files.ts';
 
 /** 在 Worker 裡做的事，畫面用 analyzer.ts 的 ask() 叫 */
-const jobs = { readSources, analyzeCharts, assignHands, findCommonMotifs };
+const jobs = { readSources, analyzeCharts, findCommonMotifs };
 
 export type Jobs = typeof jobs;
 

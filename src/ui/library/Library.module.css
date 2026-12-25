@@ -1,0 +1,175 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 29.2vw, 420px);
+  align-items: start;
+  gap: 20px 40px;
+  padding: 20px var(--side) 40px;
+}
+.list {
+  container-type: inline-size;
+}
+.list > p {
+  margin-top: 6px;
+}
+.paste {
+  padding: 4px 2px;
+  font-weight: 600;
+}
+.list > .message {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+  font-size: 16px;
+}
+/* 清單很長，捲下去點一張也要看得到右邊換了 */
+.chosen {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 16px 0 8px;
+}
+.filter input,
+.filter select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  font-size: 16px;
+}
+.filter input {
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 320px;
+}
+.filter input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 16px;
+}
+.table th,
+.table td {
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+}
+.table thead th {
+  height: 41px;
+  border-bottom: 1.5px solid var(--ink);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.table thead [aria-sort='ascending'],
+.table thead [aria-sort='descending'] {
+  color: var(--ink);
+  font-weight: 700;
+}
+.table thead button {
+  min-height: 40px;
+}
+.table thead span {
+  display: inline-block;
+  width: 10px;
+  margin-right: -10px;
+  font-size: 10px;
+}
+.table [data-column='type'] {
+  width: 66px;
+}
+.table [data-column='difficulty'] {
+  width: 112px;
+}
+.table [data-column='level'],
+.table [data-column='notes'],
+.table [data-column='total'],
+.table [data-column='peak'] {
+  width: 70px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.table [data-column='timeline'] {
+  width: 134px;
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+.table tbody th {
+  padding: 0;
+  white-space: normal;
+}
+.table tbody button {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 10px;
+  line-height: 1.35;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.table tbody button:focus-visible {
+  outline-offset: -3px;
+}
+.table small {
+  display: none;
+  font-size: 14px;
+  font-weight: 400;
+}
+.table tbody [data-column='total'] {
+  font-size: 20px;
+  font-weight: 700;
+}
+.table svg {
+  height: 26px;
+}
+.table tr[data-chosen='true'] {
+  background: var(--ink);
+  color: #fff;
+  --dimension: #fff;
+}
+
+@media (width < 860px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .back {
+    justify-self: start;
+    height: 44px;
+  }
+}
+
+/* 放不下時，類型、難度、等級改寫在曲名下面，再放不下就不列物量和尖峰 */
+@container (width < 760px) {
+  .table [data-column='type'],
+  .table [data-column='difficulty'],
+  .table [data-column='level'] {
+    display: none;
+  }
+  .table small {
+    display: block;
+  }
+}
+@container (width < 560px) {
+  .table [data-column='notes'],
+  .table [data-column='peak'] {
+    display: none;
+  }
+  .table [data-column='timeline'] {
+    width: 104px;
+  }
+}

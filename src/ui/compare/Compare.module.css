@@ -1,0 +1,201 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 20px var(--side) 40px;
+}
+.page h2 {
+  font-size: 20px;
+}
+
+/* 標題列和每一張譜用同樣的欄寬才對得齊 */
+.head,
+.row {
+  display: grid;
+  grid-template-columns: 30px 250px minmax(0, 1fr) 48px 40px 36px;
+  gap: 4px 14px;
+}
+.head {
+  align-items: end;
+  padding-bottom: 6px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.head h1 {
+  grid-column: 1 / 3;
+}
+.head > span {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+.row {
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.letter {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 700;
+}
+.name {
+  min-width: 0;
+  min-height: 44px;
+  background: #fff;
+}
+.name b {
+  display: block;
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.name strong {
+  margin-right: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.plot {
+  height: 60px;
+}
+.total,
+.peak {
+  line-height: 1;
+  text-align: right;
+}
+.total {
+  font-size: 28px;
+  font-weight: 700;
+}
+.peak {
+  font-size: 18px;
+  font-weight: 600;
+}
+.drop {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #fff;
+}
+.drop path {
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+}
+
+/* 貼了很多張的話只露出三列半，看得出來可以捲 */
+.rest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-height: 170px;
+  /* 留給按鈕的外框，不然會被切掉 */
+  margin: 0 -5px;
+  padding: 12px 5px 5px;
+  overflow-y: auto;
+  color: var(--muted);
+  font-size: 14px;
+}
+.rest button {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rest button:disabled {
+  border-color: #c9cdd4;
+  color: var(--muted);
+}
+.few {
+  padding-top: 14px;
+  font-size: 16px;
+}
+
+.dimensions {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-top: 10px;
+}
+.dimensions h3 {
+  margin-bottom: 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.patterns {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px 48px;
+}
+.rules {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 16px;
+}
+.rules th,
+.rules td {
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.rules th:first-child {
+  width: 40%;
+  text-align: left;
+}
+.rules thead th {
+  height: 37px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.rules thead th:first-child {
+  font-size: 14px;
+  font-weight: 500;
+}
+.rules tbody th {
+  padding: 0;
+}
+.rules td {
+  font-variant-numeric: tabular-nums;
+}
+.rules button {
+  width: 100%;
+  min-height: 36px;
+  padding: 0 10px;
+  font-weight: 600;
+}
+.rules button:focus-visible {
+  outline-offset: -3px;
+}
+.rules tr[data-picked='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (width < 860px) {
+  .head,
+  .row {
+    grid-template-columns: 22px minmax(0, 1fr) 34px 34px 36px;
+  }
+  .time {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .name b {
+    font-size: 16px;
+  }
+  .dimensions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patterns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

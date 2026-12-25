@@ -1,0 +1,10 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 56px var(--side);
+}
+.page h1 {
+  font-size: 26px;
+}

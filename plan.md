@@ -70,7 +70,7 @@
 
 ## 架構
 
-TypeScript + Vite + Vitest，用 GitHub Actions 部署（`base: '/maimai-tool/'`）。執行時只依賴 React（MIT，畫面用，使用者要的）和 `fflate`（MIT，解壓縮用）。
+TypeScript + Vite + Vitest，用 GitHub Actions 部署（`base: '/maimai-tool/'`）。執行時只依賴 React（MIT，畫面用，使用者要的）、`fflate`（MIT，解壓縮用）和 Barlow 字型（OFL）。
 
 ```
 src/core/          純邏輯：不碰畫面、不連網，同樣輸入一定得到同樣輸出
@@ -86,12 +86,13 @@ src/files.ts       從匯入的檔案讀出譜面文字
 src/worker.ts      在 Web Worker 裡算，匯入很多張也不卡
 src/analyzer.ts    ask()：畫面叫 Worker 做事
 src/samples.ts     下載範例譜
-src/ui/            React 畫面，照 design.md；現在是暫時的
+src/ui/            React 畫面，照 design.md；怎麼分在 src/ui/AGENTS.md
 public/library/    官譜的分析數字
 public/samples/    四個範例譜檔和授權聲明，和 tests/corpus/ 裡的相同
 charts-local/      你自己貼的官譜文字，不進 git
 tests/corpus/      上面那 90 個 MIT 譜檔和授權聲明
 tests/phrases/     短句和預期結果：左右手、每種配置該中和不該中的
+tests/ui/          畫面的邏輯，和 101 張譜的每一頁都畫得出來
 scripts/           產生官譜數字、公開內容檢查、差異測試、產生 reference.json、量時間
 ```
 
@@ -107,13 +108,12 @@ scripts/           產生官譜數字、公開內容檢查、差異測試、產�
 - `CommonMotif`：幾張譜的共通配置。
 - `LibraryEntry`：官譜，`public/library/` 只能有這些欄位。
 
-畫面用 `ask()` 叫 Worker 做四件事：
+畫面用 `ask()` 叫 Worker 做三件事，改手很快，直接在畫面重排（`src/ui/hands.ts`）：
 
 | 做什麼 | 給什麼 | 拿到什麼 |
 |---|---|---|
 | `readSources` | 一個檔案 | 裡面的每份譜面文字 |
 | `analyzeCharts` | 整份文字 | `AnalysisResult[]`，一份文字可以有好幾個難度 |
-| `assignHands` | `events`、使用者指定的手 | 新的 `hands` |
 | `findCommonMotifs` | 幾張 `AnalysisResult` | `CommonMotif[]` |
 
 ### 匯入
@@ -284,7 +284,7 @@ scripts/           產生官譜數字、公開內容檢查、差異測試、產�
 | 4 難度與分段（做完） | `load/` | 時間軸平均等於總分；`reference.json` 重跑結果相同 |
 | 5 串接（做完） | `analyze.ts`、Worker、貼上和匯入 | 範例譜和貼上的文字都能在瀏覽器走完全程 |
 | 6 官譜數字（程式做完，等你貼 5 首官譜） | 產生腳本、公開內容檢查、先補 5 首 | 檢查擋得下故意混進去的譜面文字 |
-| 7 畫面 | `src/ui/`，照 `design.md` | 四個畫面都能用；桌面和手機寬度都能從貼譜走到改手 |
+| 7 畫面（做完） | `src/ui/`，照 `design.md` | 四個畫面都能用；桌面和手機寬度都能從貼譜走到改手 |
 
 2 和 3 只依賴 1，可以同時做；4 要等 2 和 3；7 要等 5，其中官譜頁要等 6。
 

@@ -1,0 +1,74 @@
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.name h2 {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.name span {
+  color: var(--muted);
+  font-size: 14px;
+}
+.hands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+/* 圓的那一端和展開圖一樣：左手在左、右手在右 */
+.hands button {
+  height: 44px;
+  border: 2px solid #9298a3;
+  border-radius: 22px 4px 4px 22px;
+  background: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.hands [data-hand='R'] {
+  border-radius: 4px 22px 22px 4px;
+}
+.hands [aria-pressed='true'] {
+  border-color: var(--hand);
+  background: var(--hand);
+  color: #fff;
+}
+.hands button:focus-visible {
+  outline-color: var(--ink);
+}
+.warning {
+  font-weight: 700;
+}
+.change {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+.change button {
+  flex: none;
+}
+
+/* 手機上盡量矮，才看得到上面的展開圖 */
+@media (width < 860px) {
+  .info {
+    gap: 6px;
+  }
+  .name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 10px;
+  }
+  .change {
+    grid-column: 1 / -1;
+    margin-top: 0;
+    padding-top: 8px;
+  }
+}

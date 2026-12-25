@@ -1,0 +1,79 @@
+.plot {
+  position: relative;
+  height: 100%;
+  border-bottom: 1.5px solid var(--ink);
+}
+.section {
+  position: absolute;
+  bottom: 0;
+  background: var(--section);
+}
+.section[data-current='true'] {
+  background: var(--section-now);
+}
+.line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.line path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.numbers {
+  position: relative;
+  height: 22px;
+  font-size: 13px;
+  line-height: 22px;
+  font-weight: 500;
+}
+.numbers > div {
+  position: absolute;
+  height: 100%;
+  container-type: inline-size;
+}
+.numbers > [data-current='true'] {
+  font-weight: 700;
+}
+/* 太窄的段落不寫編號，不然 2 和 3 會黏成 23 */
+@container (width < 12px) {
+  .numbers span {
+    display: none;
+  }
+}
+
+.area {
+  width: 100%;
+  height: 100%;
+}
+.area path {
+  fill: var(--dimension);
+}
+
+.marks {
+  position: relative;
+  height: 8px;
+  margin-top: 3px;
+}
+.marks span {
+  position: absolute;
+  height: 100%;
+  background: var(--ink);
+}
+
+.ticks {
+  position: relative;
+  height: 20px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+.ticks span {
+  position: absolute;
+}

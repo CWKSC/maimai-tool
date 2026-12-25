@@ -1,0 +1,34 @@
+.app {
+  min-height: 100vh;
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: var(--nav);
+  padding: 0 var(--side);
+  border-bottom: 1px solid var(--line);
+}
+.name {
+  font-size: 17px;
+  font-weight: 700;
+}
+.tabs {
+  display: flex;
+  margin-right: -10px;
+}
+.tabs button {
+  height: 52px;
+  padding: 0 10px;
+  border-block: 4px solid transparent;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.tabs [aria-current] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}

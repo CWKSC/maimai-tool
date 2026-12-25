@@ -1,0 +1,38 @@
+.bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 8px;
+  height: 25px;
+}
+/* A 和 D 一樣寬，長條才對得齊 */
+.bar > :first-child {
+  min-width: 14px;
+}
+.rail {
+  height: 12px;
+  background: var(--rail);
+}
+.rail span {
+  display: block;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+  background: var(--dimension);
+}
+.value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+[data-top='true'] > .rail span {
+  background: var(--ink);
+}
+[data-top='true'] > .value {
+  font-weight: 700;
+}
+[data-top='false'] > .rail span {
+  background: #8a909b;
+}
+[data-top='false'] > .value {
+  font-weight: 400;
+}

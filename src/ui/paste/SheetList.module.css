@@ -1,0 +1,86 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.list header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid var(--ink);
+}
+.list h2,
+.list h3 {
+  font-size: 18px;
+}
+.list h3 {
+  overflow-wrap: anywhere;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.names p {
+  flex-basis: 100%;
+}
+.names input {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  font-size: 16px;
+}
+.names input + input {
+  flex: 0 0 110px;
+}
+.names input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.sheet {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 58px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.sheet b,
+.sheet small {
+  display: block;
+}
+.sheet b {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sheet small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.area {
+  height: 34px;
+  border-bottom: 1px solid var(--ink);
+}
+.score {
+  font-size: 28px;
+  line-height: 1;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* 清單很長時也一直看得到 */
+.go {
+  position: sticky;
+  bottom: 16px;
+}

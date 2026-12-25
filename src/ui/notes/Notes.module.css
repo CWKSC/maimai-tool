@@ -1,0 +1,88 @@
+/* 顏色由外面那層的 data-hand 決定，多確定由 data-certainty 決定 */
+.track,
+.held,
+.move,
+.wait,
+.release {
+  fill: none;
+  stroke: var(--hand);
+}
+.track {
+  stroke-width: 7;
+  stroke-linejoin: round;
+  opacity: 0.3;
+}
+.arrow {
+  fill: var(--hand);
+  opacity: 0.75;
+}
+.held {
+  stroke-width: 15;
+  opacity: 0.24;
+}
+.release {
+  stroke-width: 2.5;
+}
+.move {
+  stroke-width: 1.5;
+}
+.wait {
+  stroke-width: 1.5;
+  stroke-dasharray: 2 4;
+  opacity: 0.7;
+}
+
+.shape {
+  fill: var(--hand);
+  stroke: var(--hand);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+[data-certainty='1'] > .shape {
+  fill: var(--hand-soft);
+}
+[data-certainty='0'] > .shape {
+  fill: #fff;
+}
+[data-impossible='true'] > .shape {
+  fill: var(--ink);
+  stroke: var(--ink);
+}
+.cross {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.letter {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+[data-certainty='2'] > .letter,
+[data-impossible='true'] > .letter {
+  fill: #fff;
+}
+
+.crossing,
+.moved,
+.selected {
+  fill: none;
+  stroke: var(--ink);
+}
+.crossing {
+  stroke-width: 1.75;
+}
+.moved {
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+.selected {
+  stroke-width: 2.5;
+}
+.fixed {
+  fill: var(--ink);
+  stroke: #fff;
+  stroke-width: 1.5;
+}

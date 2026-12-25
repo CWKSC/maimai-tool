@@ -1,80 +1,107 @@
-import { type DragEvent, useState } from 'react';
-import { ask } from '../analyzer.ts';
-import type { AnalysisResult } from '../core/types.ts';
-import { fetchSamples } from '../samples.ts';
+import { Activity, type DragEvent, useState } from 'react';
+import { Analysis } from './analysis/Analysis.tsx';
+import css from './App.module.css';
+import { openSheet, sheetsOf } from './book.ts';
+import { Compare } from './compare/Compare.tsx';
+import { Library } from './library/Library.tsx';
+import { Paste } from './paste/Paste.tsx';
+import { useBook } from './useBook.ts';
 
-// 暫時的畫面，只用來確認貼上、匯入、範例譜都算得完；階段 7 照 design.md 換成四個畫面
+const TABS = { paste: '貼譜', analysis: '分析', compare: '比較', library: '官譜' };
+type Screen = keyof typeof TABS;
+
 export function App() {
-  const [pasted, setPasted] = useState<AnalysisResult[]>([]);
-  const [imported, setImported] = useState<AnalysisResult[]>([]);
-  const [problems, setProblems] = useState<string[]>([]);
+  const { book, change, problems, edit, addFiles, addSamples } = useBook();
+  const [screen, setScreen] = useState<Screen>('paste');
+  const [isDragging, setDragging] = useState(false);
+  const sheets = sheetsOf(book);
+  const sheet = openSheet(book);
 
-  const report = (problem: string) => setProblems((all) => [...all, problem]);
-  const guard = (work: Promise<unknown>, name: string) =>
-    work.catch((error: Error) => report(`${name}：${error.message}`));
-
-  const paste = async (text: string) => setPasted(await ask('analyzeCharts', text));
-
-  /** 一份一份算，算完就先列出來 */
-  const open = async (file: Blob, name: string) => {
-    let found = 0;
-    for (const source of await ask('readSources', file)) {
-      const charts = await ask('analyzeCharts', source);
-      found += charts.length;
-      setImported((all) => [...all, ...charts]);
-    }
-    if (!found) report(`${name} 裡找不到譜面`);
+  const go = (next: Screen) => {
+    setScreen(next);
+    scrollTo(0, 0);
   };
-  const openFiles = (files: Iterable<File>) => {
-    for (const file of files) guard(open(file, file.name), file.name);
+  const goPaste = () => go('paste');
+  const open = (id: string, at?: number) => {
+    change({ type: 'open', sheet: id, at });
+    go('analysis');
   };
-  const openSamples = async () => {
-    for (const file of await fetchSamples()) await open(file, '範例譜');
+  const pickFiles = (files: Iterable<File>) => {
+    goPaste();
+    addFiles([...files].map((file) => ({ name: file.name, file })));
   };
 
-  const drop = (event: DragEvent) => {
+  // 檔案拖到哪一頁的哪裡都收，不然瀏覽器會離開這一頁去開檔案，貼上的譜就沒了
+  const hasFiles = (event: DragEvent) => event.dataTransfer.types.includes('Files');
+  const drag = (event: DragEvent) => {
+    if (!hasFiles(event)) return;
     event.preventDefault();
-    openFiles(event.dataTransfer.files);
+    setDragging(true);
+  };
+  const drop = (event: DragEvent) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    setDragging(false);
+    pickFiles(event.dataTransfer.files);
   };
 
+  /** 換頁只是藏起來，回來時還在原本的地方 */
+  const mode = (name: Screen) => (name === screen ? 'visible' : 'hidden');
   return (
-    <main style={{ minHeight: '100vh' }} onDragOver={(e) => e.preventDefault()} onDrop={drop}>
-      <h1>maimai-tool</h1>
-      <p>貼上 simai 譜面，或選檔案（maidata.txt、.zip、.adx）、拖進來。譜面只在這個瀏覽器裡算，不會上傳。</p>
-      <textarea
-        aria-label="譜面文字"
-        rows={12}
-        style={{ width: '100%' }}
-        onChange={(e) => guard(paste(e.target.value), '貼上的文字')}
-      />
-      <p>
-        <input
-          type="file"
-          aria-label="選檔案"
-          multiple
-          onChange={(e) => openFiles(e.target.files ?? [])}
-        />{' '}
-        <button type="button" onClick={() => guard(openSamples(), '範例譜')}>
-          用範例譜看看
-        </button>
-      </p>
-      <ul>
-        {problems.map((problem, i) => (
-          <li key={i}>{problem}</li>
-        ))}
-      </ul>
-      <ol>
-        {[...pasted, ...imported].map((chart, i) => (
-          <li key={i}>{describe(chart)}</li>
-        ))}
-      </ol>
-    </main>
+    <div
+      className={css.app}
+      onDragOver={drag}
+      onDragLeave={(event) => event.relatedTarget === null && setDragging(false)}
+      onDrop={drop}
+    >
+      <header className={css.header}>
+        <span className={css.name}>maimai-tool</span>
+        <nav className={css.tabs} aria-label="主選單">
+          {(Object.keys(TABS) as Screen[]).map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-current={name === screen ? 'page' : undefined}
+              onClick={() => go(name)}
+            >
+              {TABS[name]}
+            </button>
+          ))}
+        </nav>
+      </header>
+      <Activity mode={mode('paste')}>
+        <Paste
+          book={book}
+          problems={problems}
+          isDragging={isDragging}
+          onEdit={edit}
+          onName={(title, level) => change({ type: 'name', title, level })}
+          onFiles={pickFiles}
+          onSamples={addSamples}
+          onOpen={open}
+        />
+      </Activity>
+      <Activity mode={mode('analysis')}>
+        <Analysis
+          sheet={sheet}
+          sheets={sheets}
+          at={book.open.at}
+          visit={book.open.visit}
+          onSwitch={(id) => change({ type: 'switch', sheet: id })}
+          onFix={(id, fixed) => change({ type: 'fix', sheet: id, fixed })}
+          onText={(source) => {
+            change({ type: 'recall', id: source });
+            goPaste();
+          }}
+          onPaste={goPaste}
+        />
+      </Activity>
+      <Activity mode={mode('compare')}>
+        <Compare sheets={sheets} onOpen={open} onPaste={goPaste} />
+      </Activity>
+      <Activity mode={mode('library')}>
+        <Library onPaste={goPaste} />
+      </Activity>
+    </div>
   );
-}
-
-function describe({ title, difficulty, level, events, end, score, sections, diagnostics }: AnalysisResult) {
-  const name = [title || '沒有曲名', difficulty, level].filter(Boolean).join(' ');
-  const scores = `總分 ${score.total.toFixed(0)}、尖峰 ${score.peak.toFixed(0)}`;
-  const unread = diagnostics.length ? `、${diagnostics.length} 處看不懂` : '';
-  return `${name}：${events.length} 個音、${end.toFixed(0)} 秒、${scores}、${sections.length} 段${unread}`;
 }
