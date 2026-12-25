@@ -1,9 +1,8 @@
-import { readFileSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { corpusFiles } from '../scripts/corpus.ts';
 import { parseCharts } from '../src/core/simai/parse.ts';
 
-const files = corpusFiles().map(({ name, file }) => ({ name, source: readFileSync(file, 'utf8') }));
+const files = corpusFiles();
 const charts = files.flatMap(({ name, source }) =>
   parseCharts(source).map((chart) => ({ ...chart, name, source })),
 );

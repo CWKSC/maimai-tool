@@ -73,7 +73,7 @@ export interface HandHint {
   /** 第幾個 event */
   event: number;
   hand: Hand;
-  /** 這個音換手會多花多少成本，接近 0 代表兩手都可以 */
+  /** 這個音換手會多花多少成本，接近 0 代表兩手都可以。使用者指定的是 Infinity */
   margin: number;
   crossing: boolean;
   impossible: boolean;

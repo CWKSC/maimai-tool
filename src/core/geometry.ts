@@ -1,5 +1,8 @@
 import type { NoteEvent, PathStep, SlideShape, Turn } from './types.ts';
 
+/** 中心是 (0, 0)，往右、往上是正，外圈的按鍵離中心 1 */
+export type Point = [x: number, y: number];
+
 /** 觸碰各圈離中心多遠，外圈的按鍵是 1 */
 const RADIUS: Record<string, number> = { A: 0.85, B: 0.42, D: 0.85, E: 0.62 };
 
@@ -13,15 +16,24 @@ const MIRRORED: Partial<Record<SlideShape, SlideShape>> = {
   z: 's',
 };
 
-/** 位置的座標：中心是 (0, 0)，往右、往上是正 */
-export function positionXY(position: string): [x: number, y: number] {
+export function positionXY(position: string): Point {
   if (position === 'C') return [0, 0];
   const ring = position.slice(0, -1);
   const number = Number(position.at(-1));
   // 1 號按鍵在正上方偏右 22.5 度，順時針每 45 度一個；D、E 的 1 號在正上方
-  const angle = (number - (isOnAxis(ring) ? 1 : 0.5)) * (Math.PI / 4);
-  const radius = RADIUS[ring] ?? 1;
+  return polar((number - (isOnAxis(ring) ? 1 : 0.5)) * (Math.PI / 4), RADIUS[ring] ?? 1);
+}
+
+/** 從正上方順時針轉 angle、離中心 radius 的點 */
+export function polar(angle: number, radius: number): Point {
   return [radius * Math.sin(angle), radius * Math.cos(angle)];
+}
+
+export function distance(a: Point, b: Point): number {
+  const x = a[0] - b[0];
+  const y = a[1] - b[1];
+  // 排左右手時會算幾十萬次，Math.hypot 慢很多
+  return Math.sqrt(x * x + y * y);
 }
 
 /** 弧線星星（< 或 >）是不是順時針。> 是往右滑，所以起點在上半圈才是順時針 */

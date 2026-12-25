@@ -2,7 +2,6 @@
 //
 // simai.js 有幾個已知的錯誤和讀不了的寫法。比之前先照它的做法改我們的結果（asSimaiJs），
 // 或把它讀不了的地方換掉（readable），所以剩下的不同都是沒有解釋的：印出來，結束代碼是 1。
-import { readFileSync } from 'node:fs';
 import { type Note, NoteType, SimaiConvert } from 'simai.js';
 import { splitFields } from '../src/core/simai/fields.ts';
 import { parseCharts } from '../src/core/simai/parse.ts';
@@ -115,8 +114,7 @@ let charts = 0;
 let notes = 0;
 const unexplained: string[] = [];
 
-for (const { name, file } of corpusFiles()) {
-  const source = readFileSync(file, 'utf8');
+for (const { name, source } of corpusFiles()) {
   const fields = [...splitFields(source).values()];
   for (const chart of parseCharts(source)) {
     const field = fields.findLast((candidate) => candidate.at <= chart.events[0].at)!;

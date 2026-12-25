@@ -1,5 +1,5 @@
 // 量 tests/corpus 每張譜要算多久：npm run bench
-import { readFileSync } from 'node:fs';
+import { assignHands } from '../src/core/hands/assign.ts';
 import { parseCharts } from '../src/core/simai/parse.ts';
 import { corpusFiles } from './corpus.ts';
 
@@ -8,21 +8,36 @@ const LIMIT = 100;
 /** 每張跑幾次，取中位數 */
 const ROUNDS = 5;
 
-const files = corpusFiles().map(({ name, file }) => ({ name, source: readFileSync(file, 'utf8') }));
-const results = files.flatMap(({ name, source }) => {
-  const rounds = Array.from({ length: ROUNDS }, () => {
-    const start = performance.now();
-    const charts = parseCharts(source);
-    return { ms: performance.now() - start, charts: charts.length };
-  }).sort((a, b) => a.ms - b.ms);
-  const { ms, charts } = rounds[Math.floor(ROUNDS / 2)];
-  return { name, charts, ms: ms / charts };
+const STEPS = ['解析', '左右手'];
+
+const results = corpusFiles().flatMap(({ name, source }) => {
+  const charts = parseCharts(source);
+  const parse = measure(() => parseCharts(source)) / charts.length;
+  return charts.map(({ events, difficulty }) => {
+    const steps = [parse, measure(() => assignHands(events))];
+    return { name: `${name} ${difficulty}`, steps, total: sum(steps) };
+  });
 });
 
-results.sort((a, b) => b.ms - a.ms);
-const charts = results.reduce((sum, result) => sum + result.charts, 0);
-const total = results.reduce((sum, result) => sum + result.ms * result.charts, 0);
-const [slowest] = results;
-console.log(`${charts} 張，平均每張 ${(total / charts).toFixed(2)} 毫秒`);
-console.log(`最慢的是 ${slowest.name}，每張 ${slowest.ms.toFixed(2)} 毫秒（上限 ${LIMIT}）`);
-process.exitCode = slowest.ms > LIMIT ? 1 : 0;
+for (const [i, step] of STEPS.entries()) {
+  const average = sum(results.map(({ steps }) => steps[i])) / results.length;
+  console.log(`${step}：平均每張 ${average.toFixed(2)} 毫秒`);
+}
+const slowest = results.reduce((a, b) => (b.total > a.total ? b : a));
+console.log(
+  `${results.length} 張裡最慢的是 ${slowest.name}，共 ${slowest.total.toFixed(1)} 毫秒（上限 ${LIMIT}）`,
+);
+process.exitCode = slowest.total > LIMIT ? 1 : 0;
+
+function measure(run: () => unknown): number {
+  const rounds = Array.from({ length: ROUNDS }, () => {
+    const start = performance.now();
+    run();
+    return performance.now() - start;
+  });
+  return rounds.sort((a, b) => a - b)[Math.floor(ROUNDS / 2)];
+}
+
+function sum(numbers: number[]): number {
+  return numbers.reduce((total, number) => total + number, 0);
+}
