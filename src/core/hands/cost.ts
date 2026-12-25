@@ -1,10 +1,9 @@
 import { distance } from '../geometry.ts';
+import { SAME_TIME } from '../steps.ts';
 import type { Hand } from '../types.ts';
 import type { Action } from './actions.ts';
 import { isBeside, REACH } from './sweeps.ts';
 
-/** 時間差在這以內算同時 */
-const SAME_TIME = 0.004;
 /**
  * 做不到的動作。比整張譜的成本加起來還大（測試譜最多約 2,300），
  * 所以會先比做不到的有幾個，再比成本。

@@ -94,15 +94,28 @@ export interface Section {
   score: number;
   /** 比前一段高或低多少 */
   change: number;
-  patterns: string[];
+  patterns: PatternRule[];
   /** 最難那一小節的開始時間 */
   hardest: number;
   /** 和前面哪一段相同；share 是相同的音占多少，0–1 */
   sameAs?: Turn & { section: number; share: number };
 }
 
+/** 有名字的配置，規則在 plan.md 的「配置」 */
+export type PatternRule =
+  | '縱連'
+  | '交互'
+  | '掃鍵'
+  | '轉圈'
+  | '散打'
+  | '大位移'
+  | '反手'
+  | '錯位'
+  | '一筆畫'
+  | '海底譚';
+
 export interface PatternHit {
-  rule: string;
+  rule: PatternRule;
   start: number;
   end: number;
   events: number[];
@@ -148,7 +161,7 @@ export interface LibraryEntry {
   score: Score;
   timeline: { hop: number; total: number[] };
   sections: Section[];
-  patternCounts: Record<string, number>;
+  patternCounts: Partial<Record<PatternRule, number>>;
   /** 演算法和參考值的版本 */
   version: string;
 }
