@@ -149,9 +149,7 @@ describe('時間軸和分數', () => {
 
 describe('參考值', () => {
   test('存的和重算的相同（不同就跑 npm run reference）', () => {
-    const { version, ...saved } = reference;
-    expect(makeReference()).toEqual(saved);
-    expect(version).toBeGreaterThan(0);
+    expect(makeReference()).toEqual(reference);
   });
 
   test('參考譜的中位數是 50 分，等級越高中位分數越高', () => {

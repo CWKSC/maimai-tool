@@ -1,5 +1,5 @@
 // 用 tests/corpus 算出參考值，存成 src/core/load/reference.json：npm run reference
-// 數字和原本的不同就升版號，因為所有分數都會跟著變
+// 數字變了，所有分數都會跟著變，所以官譜也要重算：npm run library
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { assignHands } from '../src/core/hands/assign.ts';
@@ -38,12 +38,8 @@ function median(values: number[]): number {
 }
 
 if (import.meta.main) {
-  const made = makeReference();
-  const { version = 0, ...old } = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : {};
-  if (JSON.stringify(old) === JSON.stringify(made)) {
-    console.log(`沒有變，還是第 ${version} 版`);
-  } else {
-    writeFileSync(FILE, `${JSON.stringify({ version: version + 1, ...made }, null, 2)}\n`);
-    console.log(`第 ${version + 1} 版`, made);
-  }
+  const made = `${JSON.stringify(makeReference(), null, 2)}\n`;
+  const isSame = existsSync(FILE) && readFileSync(FILE, 'utf8') === made;
+  writeFileSync(FILE, made);
+  console.log(isSame ? '沒有變' : made);
 }

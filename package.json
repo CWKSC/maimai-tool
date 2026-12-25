@@ -16,7 +16,9 @@
     "test": "vitest run",
     "diff:simai": "node scripts/diff-simai.ts",
     "bench": "node scripts/bench.ts",
-    "reference": "node scripts/reference.ts"
+    "reference": "node scripts/reference.ts",
+    "library": "node scripts/library.ts",
+    "check:public": "node scripts/check-public.ts"
   },
   "dependencies": {
     "fflate": "^0.8.4",

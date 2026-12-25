@@ -102,17 +102,19 @@ export interface Section {
 }
 
 /** 有名字的配置，規則在 plan.md 的「配置」 */
-export type PatternRule =
-  | '縱連'
-  | '交互'
-  | '掃鍵'
-  | '轉圈'
-  | '散打'
-  | '大位移'
-  | '反手'
-  | '錯位'
-  | '一筆畫'
-  | '海底譚';
+export const PATTERN_RULES = [
+  '縱連',
+  '交互',
+  '掃鍵',
+  '轉圈',
+  '散打',
+  '大位移',
+  '反手',
+  '錯位',
+  '一筆畫',
+  '海底譚',
+] as const;
+export type PatternRule = (typeof PATTERN_RULES)[number];
 
 export interface PatternHit {
   rule: PatternRule;
@@ -162,6 +164,6 @@ export interface LibraryEntry {
   timeline: { hop: number; total: number[] };
   sections: Section[];
   patternCounts: Partial<Record<PatternRule, number>>;
-  /** 演算法和參考值的版本 */
+  /** 演算法和參考值的指紋，算出來的數字有變就會不同 */
   version: string;
 }

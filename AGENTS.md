@@ -8,6 +8,7 @@ maimai 譜面分析網站（GitHub Pages，TypeScript + Vite），計畫在 `pla
 - 不要放敏感資料：金鑰、token、cookie、帳號、個人資料、本機的絕對路徑。要用的金鑰放 `.env`（不進 git），範例寫在 `.env.example`，只寫名字不寫值。
 - 不要寫到其他私人 repo 的任何資訊（名字、程式、文件、設計），除非使用者明確說可以。
 - 不放官方譜面（文字、圖、動畫）、音源、封面，因為沒有得到授權；官譜只能放 `plan.md` 列出的分析數字（使用者要的）。
+- push 前先跑 `npm run check:public`，因為 push 出去就公開了，GitHub 上的檢查只擋得住部署。
 
 ## 工作方式
 

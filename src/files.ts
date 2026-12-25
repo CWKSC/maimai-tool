@@ -15,8 +15,12 @@ export async function readSources(file: Blob): Promise<string[]> {
       throw new Error('讀不到。如果是資料夾，請選裡面的 maidata.txt，或先壓縮成 .zip');
     }),
   );
-  if (ZIP.every((byte, i) => bytes[i] === byte)) return unzip(bytes).map(toText);
+  if (isZip(bytes)) return unzip(bytes).map(toText);
   return bytes.includes(0) ? [] : [toText(bytes)];
+}
+
+export function isZip(bytes: Uint8Array): boolean {
+  return ZIP.every((byte, i) => bytes[i] === byte);
 }
 
 function unzip(bytes: Uint8Array): Uint8Array[] {

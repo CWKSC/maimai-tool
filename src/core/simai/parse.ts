@@ -3,7 +3,7 @@ import { parseBody } from './body.ts';
 import { splitFields } from './fields.ts';
 
 /** &inote_1 到 &inote_7 */
-const DIFFICULTIES = ['EASY', 'BASIC', 'ADVANCED', 'EXPERT', 'MASTER', 'Re:MASTER', 'UTAGE'];
+export const DIFFICULTIES = ['EASY', 'BASIC', 'ADVANCED', 'EXPERT', 'MASTER', 'Re:MASTER', 'UTAGE'];
 /** 第一個 (BPM) 前面、沒有逗號的字：從 wiki 選取時一起複製到的標題，例如 MASTER */
 const HEADING = /^[^,{]*?(?=\(\s*[\d.]+\s*\))/;
 
