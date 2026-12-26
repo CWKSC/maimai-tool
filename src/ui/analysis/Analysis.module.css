@@ -44,6 +44,10 @@
   width: min(100%, clamp(190px, 100cqh - 306px, 324px));
   margin: 0 auto;
 }
+/* 播放時沒有按鈕，圓盤可以大一點 */
+.disc[data-playing='true'] {
+  width: min(100%, max(190px, 100cqh - 60px));
+}
 .note {
   flex: none;
   padding-top: 12px;

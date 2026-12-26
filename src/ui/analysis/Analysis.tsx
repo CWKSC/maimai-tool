@@ -254,8 +254,8 @@ function Reader(props: ReaderProps) {
       onRelease={() => onFix(sheet.id, releaseHand(fixed, target))}
     />
   );
-  // 只改了選到的這個音的話，上面已經有還原
-  const restore = fixed.size > (given ? 1 : 0) && (
+  // 只改了選到的這個音的話，上面已經有還原。播放時地方要留給圓盤
+  const restore = !isPlaying && fixed.size > (given ? 1 : 0) && (
     <p className={css.restore}>
       你改了 {fixed.size} 個音
       <button type="button" className="outlined" onClick={() => onFix(sheet.id, NOT_FIXED)}>
@@ -306,10 +306,14 @@ function Reader(props: ReaderProps) {
               <b>{clock(focus)}</b>
               {describeBar(tempo, focus)}
             </p>
-            <div className={css.disc}>{disc}</div>
-            <div className={css.note}>
-              {note || <p>點右邊展開圖上的音，看建議哪隻手、有多確定，也可以改。</p>}
+            <div className={css.disc} data-playing={isPlaying}>
+              {disc}
             </div>
+            {!isPlaying && (
+              <div className={css.note}>
+                {note || <p>點右邊展開圖上的音，看建議哪隻手、有多確定，也可以改。</p>}
+              </div>
+            )}
             {restore}
           </div>
         )}
