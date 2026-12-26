@@ -7,6 +7,7 @@ import { actionsOf } from '../../src/core/hands/actions.ts';
 import type { LibraryEntry } from '../../src/core/types.ts';
 import { Analysis } from '../../src/ui/analysis/Analysis.tsx';
 import { Disc } from '../../src/ui/analysis/Disc.tsx';
+import { Stage } from '../../src/ui/analysis/player/Stage.tsx';
 import { Unrolled } from '../../src/ui/analysis/Unrolled.tsx';
 import { HEAD } from '../../src/ui/analysis/usePane.ts';
 import { type Book, EMPTY, reduce, type Sheet, sheetsOf } from '../../src/ui/book.ts';
@@ -42,6 +43,9 @@ describe('101 張譜的每一頁都畫得出來', () => {
       beat: 0,
       selected: 0,
       isNarrow: false,
+      isPlaying: true,
+      lineRef: { current: null },
+      onDrag: nothing,
       paneRef: nothing,
       onScroll: nothing,
       onKeyDown: nothing,
@@ -60,6 +64,17 @@ describe('101 張譜的每一頁都畫得出來', () => {
       expect(html.match(/shape/g)!.length, title).toBeGreaterThanOrEqual(notes);
       for (const { hardest: from } of sections) {
         draw(title, Disc, { events, hands, actions, from, to: from + 0.5 });
+      }
+    }
+  });
+
+  test('播放中的圓盤，每一段播幾個時間點', () => {
+    for (const { title, chart } of sheets) {
+      const { events, hands, sections } = chart;
+      for (const { start, hardest } of sections) {
+        for (const time of [start, hardest + 0.1, hardest + 0.77]) {
+          draw(title, Stage, { events, hands, time, lead: 0.6 });
+        }
       }
     }
   });

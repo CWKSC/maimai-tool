@@ -127,6 +127,11 @@
     padding-top: 12px;
     border-top: 2px solid var(--ink);
   }
+  .stage {
+    grid-column: 1 / -1;
+    width: min(100%, 260px);
+    margin: 0 auto;
+  }
   .drawer .restore {
     grid-column: 1 / -1;
   }

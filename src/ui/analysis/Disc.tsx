@@ -1,17 +1,14 @@
 import { memo } from 'react';
-import { type Point, positionXY } from '../../core/geometry.ts';
+import { positionXY } from '../../core/geometry.ts';
 import type { Action } from '../../core/hands/actions.ts';
 import type { HandHint, NoteEvent } from '../../core/types.ts';
 import { certainty } from '../hands.ts';
 import { toTenth } from '../parts/axis.ts';
 import { type Arrow, type Dot, readBeat } from './beat.ts';
 import css from './Disc.module.css';
+import { Ground, toXY, VIEW } from './ground.tsx';
 
-/** 外圈的按鍵離中心多遠 */
-const RADIUS = 100;
 const DOT = 14;
-const KEYS = [1, 2, 3, 4, 5, 6, 7, 8];
-const SENSORS = ['C', ...['A', 'B', 'D', 'E'].flatMap((ring) => KEYS.map((key) => ring + key))];
 
 interface Props {
   events: NoteEvent[];
@@ -29,25 +26,11 @@ export const Disc = memo(function Disc({ events, hands, actions, from, to, selec
   return (
     <svg
       className={css.disc}
-      viewBox="-134 -134 268 268"
+      viewBox={VIEW}
       role="img"
       aria-label="圓盤：這一拍的音和先後順序"
     >
-      <path className={css.ground} data-hand="L" d={`M0 ${-RADIUS}A100 100 0 0 0 0 ${RADIUS}Z`} />
-      <path className={css.ground} data-hand="R" d={`M0 ${-RADIUS}A100 100 0 0 1 0 ${RADIUS}Z`} />
-      <circle className={css.rim} r={RADIUS} />
-      {SENSORS.map((position) => {
-        const [x, y] = toXY(positionXY(position));
-        return <circle key={position} className={css.sensor} cx={x} cy={y} r={1.6} />;
-      })}
-      {KEYS.map((key) => {
-        const [x, y] = toXY(positionXY(String(key)), 1.22);
-        return (
-          <text key={key} className={css.key} x={x} y={y + 5}>
-            {key}
-          </text>
-        );
-      })}
+      <Ground />
       {tracks.map(({ event, hand, strokes }) =>
         strokes.map((stroke, i) => (
           <path
@@ -95,11 +78,6 @@ function DotMark({ dot, hint }: { dot: Dot; hint: HandHint }) {
       </text>
     </g>
   );
-}
-
-/** 換成畫面的座標：y 往下是正 */
-function toXY([x, y]: Point, reach = 1): [number, number] {
-  return [toTenth(x * RADIUS * reach), toTenth(-y * RADIUS * reach)];
 }
 
 /** 箭頭的頭尾離圓點一小段 */

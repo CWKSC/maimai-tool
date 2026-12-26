@@ -1,0 +1,22 @@
+.stage {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.held,
+.frame {
+  fill: none;
+  stroke: var(--hand);
+}
+.held {
+  opacity: 0.4;
+}
+.frame {
+  stroke-width: 3;
+}
+.star {
+  fill: var(--hand);
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}

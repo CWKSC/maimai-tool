@@ -1,0 +1,100 @@
+.controls {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 12px var(--side) 0;
+  font-size: 14px;
+}
+.controls button {
+  height: 36px;
+  white-space: nowrap;
+}
+.controls button:disabled {
+  opacity: 0.35;
+}
+
+.play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 92px;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+}
+.play svg {
+  fill: currentColor;
+}
+.play:focus-visible {
+  outline-color: var(--ink);
+}
+
+.toggle,
+.rates {
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+}
+.rates {
+  display: flex;
+  overflow: hidden;
+}
+.rates button {
+  height: 34px;
+  min-width: 50px;
+  padding: 0 8px;
+  text-align: center;
+}
+.rates button + button {
+  border-left: 1px solid var(--line);
+}
+.toggle {
+  padding: 0 14px;
+  font-weight: 600;
+}
+.rates [aria-pressed='true'],
+.toggle[aria-pressed='true'] {
+  background: var(--ink);
+  color: #fff;
+}
+.toggle:focus-visible {
+  outline-color: var(--ink);
+}
+.rates button:focus-visible {
+  outline-offset: -4px;
+}
+
+.flight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.flight button {
+  width: 36px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+.flight b {
+  width: 1ch;
+  text-align: center;
+}
+
+@media (width < 860px) {
+  .controls {
+    gap: 8px;
+  }
+  .toggle {
+    padding: 0 10px;
+  }
+  .rates button {
+    min-width: 44px;
+    padding: 0 6px;
+  }
+}

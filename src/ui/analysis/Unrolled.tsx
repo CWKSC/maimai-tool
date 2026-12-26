@@ -3,6 +3,7 @@ import {
   memo,
   type MouseEvent,
   type RefCallback,
+  type RefObject,
   useMemo,
   useRef,
 } from 'react';
@@ -44,8 +45,13 @@ interface Props {
   moved: ReadonlySet<number>;
   selected?: number;
   isNarrow: boolean;
+  isPlaying: boolean;
   paneRef: RefCallback<HTMLDivElement>;
+  /** 標出播到哪裡的線，位置由外面直接改，才不用每一格重畫 */
+  lineRef: RefObject<HTMLDivElement | null>;
   onScroll: () => void;
+  /** 使用者用滾輪或手指捲 */
+  onDrag: () => void;
   onKeyDown: (event: KeyboardEvent) => void;
   onSelect: (event?: number) => void;
   onZoom: (factor: number) => void;
@@ -103,13 +109,16 @@ export const Unrolled = memo(function Unrolled(props: Props) {
         className={css.pane}
         tabIndex={0}
         role="group"
-        aria-label="展開圖。上下鍵換音，左右鍵換手"
+        aria-label="展開圖。上下鍵換音，左右鍵換手，空白鍵播放"
         onScroll={props.onScroll}
+        onWheel={props.onDrag}
+        onTouchMove={props.onDrag}
         onKeyDown={props.onKeyDown}
       >
         <div className={css.sheet} style={{ paddingTop: HEAD }} onClick={pick}>
           <div ref={sheet} style={{ height: Math.ceil(sections.at(-1)!.end * scale) }}>
             {width > 0 && <Drawing {...props} left={left} lane={lane} />}
+            <div ref={props.lineRef} className={css.playhead} hidden={!props.isPlaying} />
           </div>
         </div>
       </div>

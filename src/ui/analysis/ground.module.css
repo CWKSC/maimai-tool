@@ -1,0 +1,16 @@
+.ground {
+  fill: var(--hand-ground);
+}
+.rim {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.sensor {
+  fill: #a9aeb8;
+}
+.key {
+  fill: var(--muted);
+  font-size: 14px;
+  text-anchor: middle;
+}
